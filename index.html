@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Kedi</title>
+    <style>
+        #kap {
+            position: absolute;
+            left: 600px;
+            top: 400px;
+            width: 150px;
+            cursor: pointer;
+        }
+        #mama {
+            position: absolute;
+            left: 450px;
+            top: 400px;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            cursor: pointer;
+        }
+        body {
+            background-image: url('oda.png');
+            background-size: 100vw 90vh;
+            background-position: center 60px;
+            background-repeat: no-repeat;
+        }
+        #isim-alani {
+            position: absolute;
+            left: 500px;
+            top: 320px;
+            width: 200px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            pointer-events: none;
+        }
+        #isim-formu {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 7px 12px 6px 12px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #isim-input {
+            border: 1px solid #bbb;
+            border-radius: 7px;
+            padding: 4px 7px;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        #isim-input:focus {
+            border: 1.5px solid #0078d7;
+        }
+        #isim-btn {
+            background: linear-gradient(90deg, #000000 0%, #666666 100%);
+            border: none;
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            transition: background 0.2s;
+        }
+        #isim-btn:hover {
+            background: linear-gradient(90deg, #333333 0%, #888888 100%);
+        }
+        .jump {
+            animation: jump 0.5s;
+        }
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            30% { transform: translateY(-80px); }
+            60% { transform: translateY(0); }
+            100% { transform: translateY(0); }
+        }
+        #kedi {
+            position: absolute;
+            left: 500px;
+            top: 350px;
+            cursor: pointer;
+        }
+        .hunger-container {
+            position: fixed;
+            top: 50px;
+            left: 12px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 7px 12px;
+            z-index: 1000;
+            width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hunger-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            min-width: 50px;
+        }
+        .hunger-bar-wrapper {
+            flex: 1;
+        }
+        .hunger-spoon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        .happiness-container {
+            position: fixed;
+            top: 90px;
+            left: 12px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 7px 12px;
+            z-index: 1000;
+            width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .happiness-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            min-width: 70px;
+        }
+        .happiness-bar-wrapper {
+            flex: 1;
+        }
+        .happiness-bar {
+            width: 100%;
+            height: 15px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .happiness-fill {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, #FF69B4 0%, #FFB6C1 100%);
+            transition: width 0.3s ease;
+        }
+        .happiness-heart {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        
+        /* Mobile responsive styles */
+        @media screen and (max-width: 768px) {
+            body {
+                background-size: cover;
+                background-position: center center;
+                background-attachment: fixed;
+                min-height: 100vh;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .hunger-container, .happiness-container {
+                width: calc(100vw - 24px);
+                max-width: 300px;
+                left: 12px;
+            }
+            
+            #isim-formu {
+                width: calc(100vw - 24px);
+                max-width: 300px;
+                left: 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            #isim-input {
+                flex: 1;
+                min-width: 150px;
+            }
+            
+            #kedi {
+                left: 50%;
+                top: 40%;
+                transform: translateX(-50%);
+                width: 150px;
+                max-width: 30vw;
+            }
+            
+            #kap {
+                left: calc(50% + 80px);
+                top: 45%;
+                width: 100px;
+                max-width: 20vw;
+            }
+            
+            #mama {
+                left: calc(50% - 120px);
+                top: 45%;
+                width: 80px;
+                max-width: 18vw;
+            }
+            
+            #isim-alani {
+                left: 50%;
+                top: calc(40% - 40px);
+                transform: translateX(-50%);
+                font-size: 18px;
+            }
+        }
+        
+        /* Portrait orientation specific styles */
+        @media screen and (max-width: 768px) and (orientation: portrait) {
+            body {
+                background-image: url('oda-dikey.png');
+                background-size: cover;
+                background-position: center center;
+                background-attachment: fixed;
+                min-height: 100vh;
+            }
+            
+            #kedi {
+                top: 50%;
+            }
+            
+            #kap {
+                top: 55%;
+            }
+            
+            #mama {
+                top: 55%;
+            }
+            
+            #isim-alani {
+                top: calc(50% - 40px);
+            }
+        }
+        
+        /* Landscape/Desktop specific styles */
+        @media screen and (min-width: 769px), screen and (max-width: 768px) and (orientation: landscape) {
+            body {
+                background-image: url('oda.png');
+                background-size: 100vw 90vh;
+                background-position: center 60px;
+            }
+        }
+        .hunger-bar {
+            width: 100%;
+            height: 15px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .hunger-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #000000 0%, #666666 100%);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="hunger-container">
+        <span class="hunger-label">Açlık:</span>
+        <div class="hunger-bar-wrapper">
+            <div class="hunger-bar">
+                <div class="hunger-fill" id="hungerFill"></div>
+            </div>
+        </div>
+        <img src="kasik.png" alt="Kaşık" class="hunger-spoon">
+    </div>
+    <div class="happiness-container">
+        <span class="happiness-label">Mutluluk:</span>
+        <div class="happiness-bar-wrapper">
+            <div class="happiness-bar">
+                <div class="happiness-fill" id="happinessFill"></div>
+            </div>
+        </div>
+        <span class="happiness-heart">❤️</span>
+    </div>
+    <img src="kap.png" alt="Kap" id="kap">
+    <img src="mama.png" alt="Mama" id="mama">
+    <div id="isim-alani"></div>
+    <div id="isim-formu">
+        <input type="text" id="isim-input" placeholder="Kediye isim ver...">
+        <button id="isim-btn">İsmi Kaydet</button>
+    </div>
+    <img src="kedii.png" alt="Kedi" width="200" id="kedi">
+    <audio id="miyav-ses" src="miyav.mp3"></audio>
+    <script>
+    // Kedi kap1.png'nin üstüne getirilip tıklanınca kap1.png tekrar kap.png'ye döner
+    // Ayrıca her 3 tıklamada bir kedi biraz büyür (kap1.png üstündeyken)
+    let kediClickCount = 0;
+    let hungerPoints = 0; // Açlık puanı başlangıçta 0
+    let happinessPoints = 50; // Mutluluk puanı başlangıçta 50
+
+        // Mama sürükleme ve tıklama
+        const mama = document.getElementById('mama');
+        let isMamaDragging = false;
+        let mamaOffsetX = 0;
+        let mamaOffsetY = 0;
+        let mamaDegisti = false;
+        let mamaTouchStartTime = 0;
+
+        mama.addEventListener('mousedown', function(e) {
+            isMamaDragging = true;
+            mamaOffsetX = e.clientX - mama.offsetLeft;
+            mamaOffsetY = e.clientY - mama.offsetTop;
+        });
+
+        mama.addEventListener('touchstart', function(e) {
+            mamaTouchStartTime = Date.now();
+            isMamaDragging = true;
+            const touch = e.touches[0];
+            mamaOffsetX = touch.clientX - mama.offsetLeft;
+            mamaOffsetY = touch.clientY - mama.offsetTop;
+            e.preventDefault();
+        });
+        
+        mama.addEventListener('touchend', function(e) {
+            const touchEndTime = Date.now();
+            const touchDuration = touchEndTime - mamaTouchStartTime;
+            
+            // If it's a quick tap (less than 200ms), treat as click
+            if (touchDuration < 200) {
+                if (!mamaDegisti) {
+                    mama.src = 'mama1.png';
+                    mamaDegisti = true;
+                } else if (kap.src.includes('kap.png') && isOverlapping(mama, kap)) {
+                    kap.src = 'kap1.png';
+                    kapDegisti = true;
+                }
+            }
+            
+            isMamaDragging = false;
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isMamaDragging) {
+                mama.style.left = (e.clientX - mamaOffsetX) + 'px';
+                mama.style.top = (e.clientY - mamaOffsetY) + 'px';
+            }
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (isMamaDragging) {
+                const touch = e.touches[0];
+                mama.style.left = (touch.clientX - mamaOffsetX) + 'px';
+                mama.style.top = (touch.clientY - mamaOffsetY) + 'px';
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            isMamaDragging = false;
+            isKapDragging = false;
+        });
+
+        document.addEventListener('touchend', function() {
+            isMamaDragging = false;
+            isKapDragging = false;
+        });
+
+        mama.addEventListener('click', function() {
+            if (!mamaDegisti) {
+                mama.src = 'mama1.png';
+                mamaDegisti = true;
+            } else if (kap.src.includes('kap.png') && isOverlapping(mama, kap)) {
+                kap.src = 'kap1.png';
+                kapDegisti = true;
+            }
+        });
+
+        // Kap sürükleme ve tıklama
+        const kap = document.getElementById('kap');
+        let isKapDragging = false;
+        let kapOffsetX = 0;
+        let kapOffsetY = 0;
+        let kapDegisti = false;
+
+        kap.addEventListener('mousedown', function(e) {
+            isKapDragging = true;
+            kapOffsetX = e.clientX - kap.offsetLeft;
+            kapOffsetY = e.clientY - kap.offsetTop;
+        });
+
+        kap.addEventListener('touchstart', function(e) {
+            isKapDragging = true;
+            const touch = e.touches[0];
+            kapOffsetX = touch.clientX - kap.offsetLeft;
+            kapOffsetY = touch.clientY - kap.offsetTop;
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isKapDragging) {
+                kap.style.left = (e.clientX - kapOffsetX) + 'px';
+                kap.style.top = (e.clientY - kapOffsetY) + 'px';
+            }
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (isKapDragging) {
+                const touch = e.touches[0];
+                kap.style.left = (touch.clientX - kapOffsetX) + 'px';
+                kap.style.top = (touch.clientY - kapOffsetY) + 'px';
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            isKapDragging = false;
+        });
+
+        // Kap görseline tıklama ile değişim kaldırıldı, artık mama tıklanınca değişiyor
+
+        // İki görsel çakışıyor mu kontrolü
+        function isOverlapping(el1, el2) {
+            const r1 = el1.getBoundingClientRect();
+            const r2 = el2.getBoundingClientRect();
+            return !(r2.left > r1.right ||
+                     r2.right < r1.left ||
+                     r2.top > r1.bottom ||
+                     r2.bottom < r1.top);
+        }
+        // İsim verme
+        const isimAlani = document.getElementById('isim-alani');
+        const isimInput = document.getElementById('isim-input');
+        const isimBtn = document.getElementById('isim-btn');
+        isimBtn.addEventListener('click', function() {
+            const isim = isimInput.value.trim();
+            if(isim) {
+                isimAlani.textContent = isim;
+            } else {
+                isimAlani.textContent = '';
+            }
+        });
+        const kedi = document.getElementById('kedi');
+        const miyavSes = document.getElementById('miyav-ses');
+        const kediNormal = "kedii.png";
+        const kediKapali = "kedi1.png";
+        kedi.addEventListener('click', function() {
+            kedi.classList.add('jump');
+            miyavSes.currentTime = 0;
+            miyavSes.play();
+            
+            // Mutluluk barını her tıklamada artır
+            happinessPoints = Math.min(100, happinessPoints + 5);
+            document.getElementById('happinessFill').style.width = happinessPoints + '%';
+            
+            // Gözleri kapalı fotoğrafı göster
+            kedi.src = kediKapali;
+            setTimeout(() => {
+                kedi.classList.remove('jump');
+                // Eski fotoğrafa dön
+                kedi.src = kediNormal;
+            }, 500);
+
+            // Eğer kap1.png'nin üstündeyse
+            if (kap.src.includes('kap1.png') && isOverlapping(kedi, kap)) {
+                kediClickCount++;
+                // Her 3 tıklamada bir kedi büyüsün
+                if (kediClickCount % 3 === 0) {
+                    // Açlık puanını artır ve barı güncelle
+                    hungerPoints = Math.min(100, hungerPoints + 10);
+                    document.getElementById('hungerFill').style.width = hungerPoints + '%';
+                    let currentWidth = parseInt(kedi.style.width || kedi.width || 200);
+                    let currentHeight = parseInt(kedi.style.height || kedi.height || 200);
+                    kedi.style.width = (currentWidth + 20) + 'px';
+                    kedi.style.height = (currentHeight + 20) + 'px';
+                }
+                // Kapı tekrar kap.png'ye dönsün ve tekrar mama ile değiştirilebilsin
+                kap.src = 'kap.png';
+                kapDegisti = false;
+            }
+        });
+
+        // Sürükleme için değişkenler
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        kedi.addEventListener('mousedown', function(e) {
+            isDragging = true;
+            offsetX = e.clientX - kedi.offsetLeft;
+            offsetY = e.clientY - kedi.offsetTop;
+        });
+
+        // Touch events for mobile
+        let touchStartTime = 0;
+        let touchStartPos = {x: 0, y: 0};
+        
+        kedi.addEventListener('touchstart', function(e) {
+            touchStartTime = Date.now();
+            const touch = e.touches[0];
+            touchStartPos.x = touch.clientX;
+            touchStartPos.y = touch.clientY;
+            
+            isDragging = true;
+            offsetX = touch.clientX - kedi.offsetLeft;
+            offsetY = touch.clientY - kedi.offsetTop;
+            e.preventDefault();
+        });
+        
+        kedi.addEventListener('touchend', function(e) {
+            const touchEndTime = Date.now();
+            const touchDuration = touchEndTime - touchStartTime;
+            
+            // If it's a quick tap (less than 200ms) and didn't move much, treat as click
+            if (touchDuration < 200) {
+                // Kedinin pozisyonunu touch start'taki haline geri döndür
+                const originalLeft = (touchStartPos.x - offsetX);
+                const originalTop = (touchStartPos.y - offsetY);
+                kedi.style.left = originalLeft + 'px';
+                kedi.style.top = originalTop + 'px';
+                isimAlani.style.left = originalLeft + 'px';
+                isimAlani.style.top = (originalTop + 10) + 'px';
+                
+                // Trigger click functionality
+                kedi.classList.add('jump');
+                miyavSes.currentTime = 0;
+                miyavSes.play();
+                
+                // Mutluluk barını her tıklamada artır
+                happinessPoints = Math.min(100, happinessPoints + 5);
+                document.getElementById('happinessFill').style.width = happinessPoints + '%';
+                
+                // Gözleri kapalı fotoğrafı göster
+                kedi.src = kediKapali;
+                setTimeout(() => {
+                    kedi.classList.remove('jump');
+                    // Eski fotoğrafa dön
+                    kedi.src = kediNormal;
+                }, 500);
+
+                // Eğer kap1.png'nin üstündeyse
+                if (kap.src.includes('kap1.png') && isOverlapping(kedi, kap)) {
+                    kediClickCount++;
+                    // Her 3 tıklamada bir kedi büyüsün
+                    if (kediClickCount % 3 === 0) {
+                        // Açlık puanını artır ve barı güncelle
+                        hungerPoints = Math.min(100, hungerPoints + 10);
+                        document.getElementById('hungerFill').style.width = hungerPoints + '%';
+                        let currentWidth = parseInt(kedi.style.width || kedi.width || 200);
+                        let currentHeight = parseInt(kedi.style.height || kedi.height || 200);
+                        kedi.style.width = (currentWidth + 20) + 'px';
+                        kedi.style.height = (currentHeight + 20) + 'px';
+                    }
+                    // Kapı tekrar kap.png'ye dönsün ve tekrar mama ile değiştirilebilsin
+                    kap.src = 'kap.png';
+                    kapDegisti = false;
+                }
+            }
+            
+            isDragging = false;
+            e.preventDefault();
+        });
+        // Kedi ilk yüklendiğinde isim alanı da doğru yerde başlasın
+        window.addEventListener('DOMContentLoaded', function() {
+            isimAlani.style.left = kedi.style.left;
+            isimAlani.style.top = (parseInt(kedi.style.top) + 10) + 'px';
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isDragging) {
+                const left = (e.clientX - offsetX);
+                const top = (e.clientY - offsetY);
+                kedi.style.left = left + 'px';
+                kedi.style.top = top + 'px';
+                // İsim alanını da kediyle birlikte hareket ettir
+                isimAlani.style.left = left + 'px';
+                isimAlani.style.top = (top + 10) + 'px'; // kedinin kafasının hemen üstü
+            }
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (isDragging) {
+                const touch = e.touches[0];
+                const left = (touch.clientX - offsetX);
+                const top = (touch.clientY - offsetY);
+                kedi.style.left = left + 'px';
+                kedi.style.top = top + 'px';
+                // İsim alanını da kediyle birlikte hareket ettir
+                isimAlani.style.left = left + 'px';
+                isimAlani.style.top = (top + 10) + 'px';
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            isDragging = false;
+        });
+
+        document.addEventListener('touchend', function() {
+            isDragging = false;
+        });
+    </script>
+ 
+
+
+ 
+</body>
+</html>
